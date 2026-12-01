@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/chatbot.css">
+<link rel="stylesheet" href="../css/support.css">
 </head>
   <body>
     <header>
@@ -21,7 +22,7 @@
         <span></span>
       </div>
       <nav>
-        <a href="../index.html">Product</a><a href="#">Docs</a><a href="#">Support</a>
+        <a href="https://github.com/repos?q=owner%3A%40me">Product</a><a href="#">Docs</a><a href="support.html" id="supportBtn">Support</a>
       </nav>
     </header>
     <div class="overlay" id="overlay"></div>
@@ -54,6 +55,65 @@
         </div>
       </main>
     </div>
+
+    <!-- Support modal -->
+    <div class="sp-overlay" id="spOverlay" aria-hidden="true">
+      <div class="sp-card" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+
+        <button class="sp-close" id="spClose" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <form id="spForm" novalidate>
+          <div class="sp-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+          </div>
+          <h2 class="sp-title" id="spTitle">Report a problem</h2>
+          <p class="sp-sub">Tell me what went wrong and I’ll get back to you.</p>
+
+          <div class="sp-group">
+            <span class="sp-label" id="spTypeLabel">What kind of problem?</span>
+            <div class="sp-pills" role="group" aria-labelledby="spTypeLabel">
+              <button type="button" class="sp-pill" data-type="Bug" aria-pressed="true">Something is broken</button>
+              <button type="button" class="sp-pill" data-type="Wrong answer" aria-pressed="false">Wrong answer</button>
+              <button type="button" class="sp-pill" data-type="Other" aria-pressed="false">Other</button>
+            </div>
+          </div>
+
+          <div class="sp-group">
+            <label class="sp-label" for="spEmail">Your email <span style="font-weight:400">(optional)</span></label>
+            <input class="sp-input" id="spEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+          </div>
+
+          <div class="sp-group">
+            <label class="sp-label" for="spMsg">Describe the problem</label>
+            <textarea class="sp-textarea" id="spMsg" maxlength="1000" placeholder="What did you do, and what happened?"></textarea>
+            <div class="sp-meta"><span class="sp-error" id="spError" role="alert"></span><span id="spCount">0 / 1000</span></div>
+          </div>
+
+          <!-- honeypot ضد اسپم -->
+          <input type="text" id="spHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+
+          <button class="sp-send" id="spSend" type="submit">
+            <span id="spSendText">Send message</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="sp-note">This goes straight to me. I usually reply within a day or two.</p>
+        </form>
+
+        <div class="sp-done" id="spDone">
+          <div class="sp-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3>Message sent</h3>
+          <p>Thanks for letting me know.</p>
+          <button type="button" class="sp-send" id="spDoneClose">Back to chat</button>
+        </div>
+
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="../js/chatbot.js"></script>
+    <script src="../js/support.js"></script>
   </body>
 </html>

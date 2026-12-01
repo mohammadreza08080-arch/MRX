@@ -1,0 +1,187 @@
+.sp-overlay{
+  --sp-bg:#0f0f17;          /* سطح کارت */
+  --sp-field:#0b0b0e;       /* پس‌زمینه‌ی ورودی‌ها */
+  --sp-border:#26263a;
+  --sp-border-hi:#3a3a55;
+  --sp-text:#f2f2f7;
+  --sp-muted:#a1a1b5;
+  --sp-accent:#4f46e5;
+  --sp-accent-hi:#6259f0;
+  --sp-danger:#f87171;
+  --sp-ok:#34d399;
+
+  position:fixed;inset:0;z-index:1000;
+  display:flex;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+          max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:rgba(5,5,10,.72);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s;
+}
+.sp-overlay.is-open{opacity:1;visibility:visible}
+
+.sp-card{
+  position:relative;width:100%;max-width:440px;margin:auto;
+  background:var(--sp-bg);color:var(--sp-text);
+  border:1px solid var(--sp-border);border-radius:20px;
+  padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  font-family:inherit;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  transform:translateY(12px) scale(.97);transition:transform .2s ease;
+}
+.sp-overlay.is-open .sp-card{transform:none}
+
+.sp-close{
+  position:absolute;top:16px;right:16px;width:32px;height:32px;
+  display:grid;place-items:center;border:0;border-radius:8px;
+  background:transparent;color:var(--sp-muted);cursor:pointer;
+}
+.sp-close:hover{background:#1a1a26;color:#fff}
+
+.sp-icon{
+  width:40px;height:40px;border-radius:10px;background:var(--sp-accent);
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.sp-title{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.sp-sub{margin:0 0 22px;font-size:14px;line-height:1.5;color:var(--sp-muted)}
+
+.sp-label{display:block;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--sp-muted)}
+.sp-group{margin-bottom:18px}
+
+/* pill ها، هم‌شکل با دکمه‌های پیشنهادی صفحه‌ی چت */
+.sp-pills{display:flex;flex-wrap:wrap;gap:8px}
+.sp-pill{
+  padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;font-weight:500;
+  background:transparent;color:var(--sp-text);
+  border:1px solid var(--sp-border-hi);cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.sp-pill:hover{background:#171723}
+.sp-pill[aria-pressed="true"]{background:rgba(79,70,229,.18);border-color:var(--sp-accent)}
+
+.sp-input,.sp-textarea{
+  width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--sp-text);
+  background:var(--sp-field);border:1px solid var(--sp-border);border-radius:12px;
+  outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.sp-textarea{resize:none;min-height:120px;line-height:1.5}
+.sp-input::placeholder,.sp-textarea::placeholder{color:#6b6b80}
+.sp-input:focus,.sp-textarea:focus{
+  border-color:var(--sp-accent);box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+.sp-input[aria-invalid="true"],.sp-textarea[aria-invalid="true"]{border-color:var(--sp-danger)}
+
+.sp-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#6b6b80}
+.sp-error{color:var(--sp-danger)}
+
+.sp-send{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 16px;border:0;border-radius:12px;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--sp-accent);
+  transition:background .15s,opacity .15s;
+}
+.sp-send:hover{background:var(--sp-accent-hi)}
+.sp-send:disabled{opacity:.6;cursor:not-allowed}
+
+.sp-note{margin:14px 0 0;text-align:center;font-size:12px;color:#6b6b80}
+
+/* حالت موفقیت */
+.sp-done{display:none;text-align:center;padding:12px 0 4px}
+.sp-card.is-done form{display:none}
+.sp-card.is-done .sp-done{display:block}
+.sp-check{
+  width:56px;height:56px;margin:0 auto 16px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(52,211,153,.14);color:var(--sp-ok);
+}
+.sp-done h3{margin:0 0 6px;font-size:20px}
+.sp-done p{margin:0 0 20px;color:var(--sp-muted);font-size:14px}
+.sp-done .sp-send{background:#1a1a26;border:1px solid var(--sp-border-hi)}
+.sp-done .sp-send:hover{background:#222233}
+
+.sp-send:focus-visible,.sp-pill:focus-visible,.sp-close:focus-visible{
+  outline:2px solid var(--sp-accent-hi);outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .sp-overlay,.sp-card{transition:none}
+}
+@media (max-width:480px){
+  .sp-card{padding:22px;border-radius:16px}
+  .sp-title{font-size:20px;padding-right:36px}
+  .sp-close{top:12px;right:12px;width:44px;height:44px}
+  .sp-pill{padding:11px 14px}
+  .sp-send{min-height:48px}
+  .sp-textarea{min-height:100px}
+}
+@media (pointer:coarse){
+  .sp-close{width:44px;height:44px}
+  .sp-pill{min-height:44px}
+}
+
+/* Fix support modal layout conflicts */
+
+.sp-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+}
+
+.sp-card *,
+.sp-card *::before,
+.sp-card *::after {
+    box-sizing: border-box;
+}
+
+.sp-card #spForm {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+}
+
+.sp-card #spForm > .sp-icon {
+    flex: 0 0 40px;
+    width: 40px;
+}
+
+.sp-card #spForm > .sp-title,
+.sp-card #spForm > .sp-sub,
+.sp-card #spForm > .sp-group,
+.sp-card #spForm > .sp-send,
+.sp-card #spForm > .sp-note {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+.sp-card .sp-group {
+    display: block;
+}
+
+.sp-card .sp-pills {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sp-card .sp-input,
+.sp-card .sp-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.sp-card .sp-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .sp-card {
+        padding: 22px;
+        max-width: 100%;
+    }
+}
