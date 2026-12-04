@@ -70,8 +70,9 @@
     // =====================================
 
     document.addEventListener("click", (e) => {
-        if (e.target.closest("#supportBtn")) {
+        if (e.target.closest("#supportBtn, #supportBtnMobile")) {
             e.preventDefault();
+            document.body.classList.remove("menu-open"); // بستن منوی کشویی
             open();
         }
     });
