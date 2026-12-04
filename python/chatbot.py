@@ -32,10 +32,8 @@ encoder = SentenceTransformer(MODEL_NAME)
 
 intents_by_tag = {i["tag"]: i for i in intents["intents"]}
 
-
 def is_persian(text: str) -> bool:
     return bool(re.search(r"[\u0600-\u06FF]", text))
-
 
 def pick_response(tag: str, sentence: str) -> str:
     """Pick a response in the same language as the user's sentence."""
@@ -43,14 +41,12 @@ def pick_response(tag: str, sentence: str) -> str:
     same_lang = [r for r in responses if is_persian(r) == is_persian(sentence)]
     return random.choice(same_lang or responses)
 
-
 def predict_intent(sentence: str):
     """Return (tag, confidence) of the best intent."""
     vec = encoder.encode([sentence], normalize_embeddings=True)
     probs = model.predict(vec, verbose=0)[0]
     best = int(np.argmax(probs))
     return classes[best], float(probs[best])
-
 
 def get_reply(sentence: str):
     """Return (reply, tag, confidence)."""

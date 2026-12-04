@@ -108,3 +108,16 @@
     aside { transition: none; }
     .dots span { animation: none; opacity: 1; }
   }
+  /* در دسکتاپ drawer لازم نیست (nav بالا دیده می‌شود) */
+aside { display: none; }
+
+.drawer-link {
+  display: block; padding: 14px 12px; border-radius: 10px;
+  color: var(--text); text-decoration: none;
+  font-size: 15px; font-weight: 500; min-height: 44px;
+}
+.drawer-link:hover { background: var(--hover); }
+
+@media (max-width: 820px) {
+  aside { display: flex; }
+}

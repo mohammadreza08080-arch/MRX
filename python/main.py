@@ -33,12 +33,10 @@ class ChatResponse(BaseModel):
     intent: Optional[str] = None
     confidence: float
 
-
 # ---------- API ----------
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
 
 # "def" (not "async def") on purpose: model.predict is blocking,
 # so FastAPI runs it in a thread pool instead of freezing the server.
@@ -47,13 +45,11 @@ def chat(req: ChatRequest):
     reply, intent, confidence = get_reply(req.message.strip())
     return ChatResponse(reply=reply, intent=intent, confidence=round(confidence, 4))
 
-
 # ---------- Website ----------
 @app.get("/", include_in_schema=False)
 @app.get("/index.html", include_in_schema=False)
 def home():
     return FileResponse(SITE_DIR / "index.html")
-
 
 # Mount only the public site folders (never the whole aboutme/ folder:
 # it contains env/, model/, pkl/ and your Python source).

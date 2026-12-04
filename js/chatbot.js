@@ -90,6 +90,7 @@ if (menuBtn) menuBtn.addEventListener('click', () => setMenu(!document.body.clas
 if (overlay) overlay.addEventListener('click', () => setMenu(false));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 document.querySelectorAll('.hist').forEach(b => b.addEventListener('click', () => setMenu(false)));
+document.querySelectorAll('.hist, .drawer-link').forEach(b => b.addEventListener('click', () => setMenu(false)));
 
 // ---- new chat (only if the button exists in the HTML) ----
 const newChatBtn = document.getElementById('newChat');
